@@ -1,0 +1,6 @@
+{
+  "name": "NotePop",
+  "description": "A clean, mobile-first lavender notepad app for notes, categories, checklists, handwriting sketches, and to-dos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

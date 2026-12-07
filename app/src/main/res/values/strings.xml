@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">NotePop</string>
+
+    <!-- Navigation & Top Headers -->
+    <string name="header_all_notes">All Notes</string>
+    <string name="header_add_notes">Add Notes</string>
+    <string name="header_edit_note">Edit Note</string>
+    <string name="header_favorites">Favorites</string>
+    <string name="header_todos">To-dos</string>
+    <string name="header_settings">Settings</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_notes">Notes</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_todos">To-dos</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home Screen -->
+    <string name="search_notes_placeholder">Search notes</string>
+    <string name="section_categories">Categories</string>
+    <string name="cd_open_menu">Open menu</string>
+    <string name="cd_add_category">Add category</string>
+    <string name="cd_add_note">Add new note</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_favorite_toggle">Toggle favorite</string>
+    <string name="empty_notes_title">No notes yet</string>
+    <string name="empty_notes_subtitle">Tap the + button below to write your first note.</string>
+    <string name="empty_search_title">No matching notes</string>
+    <string name="empty_search_subtitle">Try a different keyword or clear the category filter.</string>
+    <string name="empty_favorites_title">No favorite notes</string>
+    <string name="empty_favorites_subtitle">Tap the star icon inside any note to keep it close.</string>
+
+    <!-- Add / Edit Note Screen -->
+    <string name="cd_back">Go back</string>
+    <string name="cd_save_note">Save note</string>
+    <string name="cd_delete_note">Delete note</string>
+    <string name="label_title">Title</string>
+    <string name="label_description">Description</string>
+    <string name="placeholder_note_title">Note title</string>
+    <string name="placeholder_note_body">Start writing your thoughts...</string>
+    <string name="tool_checklist">Checklist</string>
+    <string name="tool_formatting">Formatting</string>
+    <string name="tool_gallery">Gallery</string>
+    <string name="tool_handwriting">Handwriting</string>
+    <string name="checklist_add_item">Add checklist item</string>
+    <string name="checklist_placeholder">To-do item...</string>
+    <string name="handwriting_title">Handwriting &amp; Sketch</string>
+    <string name="handwriting_clear">Clear</string>
+    <string name="handwriting_undo">Undo</string>
+    <string name="handwriting_save">Attach Sketch</string>
+    <string name="note_saved_message">Note saved</string>
+    <string name="note_deleted_message">Note deleted</string>
+
+    <!-- Categories -->
+    <string name="dialog_new_category_title">New Category</string>
+    <string name="label_category_name">Category name</string>
+    <string name="action_create">Create</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- To-dos Screen -->
+    <string name="todo_input_placeholder">Add a quick to-do...</string>
+    <string name="todo_add">Add</string>
+    <string name="todo_filter_all">All</string>
+    <string name="todo_filter_active">Active</string>
+    <string name="todo_filter_done">Done</string>
+    <string name="todo_clear_completed">Clear done</string>
+    <string name="empty_todos_title">Nothing on your list</string>
+    <string name="empty_todos_subtitle">Add tasks above to stay organized throughout the day.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_appearance">Appearance &amp; Comfort</string>
+    <string name="settings_text_size">Editor &amp; Card Text Size</string>
+    <string name="settings_dark_mode">Calm Dark Mode</string>
+    <string name="settings_default_category">Default Note Category</string>
+    <string name="settings_data_privacy">Your Data &amp; Privacy</string>
+    <string name="settings_export_notes">Export Notes as Text</string>
+    <string name="settings_export_subtitle">Share or save a plain-text backup of your notes</string>
+    <string name="settings_local_storage_title">100% On-Device Storage</string>
+    <string name="settings_local_storage_desc">NotePop stores everything privately on your device. No accounts, no tracking, no ads.</string>
+    <string name="settings_about">About NotePop</string>
+    <string name="settings_version">Version 1.0</string>
+</resources>
