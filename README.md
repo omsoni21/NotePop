@@ -11,7 +11,7 @@
 
 <br/>
 
-[![Download APK](https://img.shields.io/badge/📥%20Download-APK%20File-brightgreen.svg?style=for-the-badge&logo=android)](https://github.com/omsoni21/NotePop/raw/main/app/build/outputs/apk/debug/app-debug.apk)
+[![Download APK](https://img.shields.io/badge/📥%20Download-APK%20File-brightgreen.svg?style=for-the-badge&logo=android)](https://raw.githubusercontent.com/omsoni21/NotePop/main/apk/NotePop.apk)
 
 </div>
 
@@ -27,9 +27,10 @@
 
 Get the latest Android APK build for NotePop:
 
-- 📥 **Direct Download APK:** [Download NotePop app-debug.apk](https://github.com/omsoni21/NotePop/raw/main/app/build/outputs/apk/debug/app-debug.apk)
+- 📥 **Direct Download APK:** [Download NotePop.apk (Direct Raw)](https://raw.githubusercontent.com/omsoni21/NotePop/main/apk/NotePop.apk)
+- 📁 **Repository Link:** [Download NotePop.apk](./apk/NotePop.apk)
 - 🏷️ **GitHub Repository:** [omsoni21/NotePop](https://github.com/omsoni21/NotePop.git)
-- 📁 **Local Build Location:** `app/build/outputs/apk/debug/app-debug.apk`
+- 📁 **Local File Location:** `apk/NotePop.apk`
 
 ---
 
