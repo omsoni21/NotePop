@@ -130,6 +130,10 @@ class NotezyRepository(
         )
     }
 
+    suspend fun updateCategory(category: CategoryEntity) {
+        categoryDao.update(category)
+    }
+
     suspend fun deleteCategory(category: CategoryEntity) {
         if (category.id == 1L) return
         noteDao.reassignCategory(deletedCategoryId = category.id, fallbackCategoryId = 1L)

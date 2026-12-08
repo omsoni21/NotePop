@@ -45,8 +45,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.local.CategoryEntity
 import com.example.ui.NotezyUiState
 import com.example.ui.components.AddCategorySquareButton
+import com.example.ui.components.CategoryDialog
 import com.example.ui.components.CategorySquareItem
 import com.example.ui.components.EmptyStateCard
 import com.example.ui.components.HeaderIconSquareButton
@@ -61,12 +63,15 @@ fun HomeScreen(
     onSearchChange: (String) -> Unit,
     onSelectCategory: (Long?) -> Unit,
     onCreateCategory: (name: String, iconKey: String, bgColorHex: Long, iconColorHex: Long) -> Unit,
+    onUpdateCategory: (CategoryEntity) -> Unit = {},
+    onDeleteCategory: (CategoryEntity) -> Unit = {},
     onOpenNote: (Long) -> Unit,
     onToggleFavorite: (Long, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalNotezyColors.current
     var showNewCategoryDialog by remember { mutableStateOf(false) }
+    var categoryToEdit by remember { mutableStateOf<CategoryEntity?>(null) }
 
     val activeCategory = remember(uiState.categories, uiState.selectedCategoryId) {
         uiState.categories.firstOrNull { it.id == uiState.selectedCategoryId }
@@ -133,11 +138,22 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(22.dp))
 
         // Categories Section
-        Text(
-            text = stringResource(R.string.section_categories),
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-            color = colors.primaryText
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.section_categories),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = colors.primaryText
+            )
+            Text(
+                text = "(Hold to edit)",
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.secondaryText
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -151,6 +167,7 @@ fun HomeScreen(
                     category = category,
                     isSelected = uiState.selectedCategoryId == category.id,
                     onClick = { onSelectCategory(category.id) },
+                    onLongClick = { categoryToEdit = category },
                     modifier = Modifier.testTag("category_${category.name.lowercase()}")
                 )
             }
@@ -195,6 +212,32 @@ fun HomeScreen(
             onCreate = { name, iconKey, bg, iconColor ->
                 onCreateCategory(name, iconKey, bg, iconColor)
                 showNewCategoryDialog = false
+            }
+        )
+    }
+
+    if (categoryToEdit != null) {
+        CategoryDialog(
+            categoryToEdit = categoryToEdit,
+            onDismiss = { categoryToEdit = null },
+            onSave = { name, iconKey, bg, iconColor ->
+                categoryToEdit?.let { cat ->
+                    onUpdateCategory(
+                        cat.copy(
+                            name = name,
+                            iconKey = iconKey,
+                            bgColorHex = bg,
+                            iconColorHex = iconColor
+                        )
+                    )
+                }
+                categoryToEdit = null
+            },
+            onDelete = {
+                categoryToEdit?.let { cat ->
+                    onDeleteCategory(cat)
+                }
+                categoryToEdit = null
             }
         )
     }

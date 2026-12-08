@@ -53,8 +53,11 @@
 
     <!-- Categories -->
     <string name="dialog_new_category_title">New Category</string>
+    <string name="dialog_edit_category_title">Edit Category</string>
     <string name="label_category_name">Category name</string>
+    <string name="label_select_icon">Select Icon</string>
     <string name="action_create">Create</string>
+    <string name="action_save">Save</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_delete">Delete</string>
 

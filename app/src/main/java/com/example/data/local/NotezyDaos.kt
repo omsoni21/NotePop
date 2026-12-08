@@ -22,6 +22,9 @@ interface CategoryDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(categories: List<CategoryEntity>): List<Long>
 
+    @Update
+    suspend fun update(category: CategoryEntity)
+
     @Delete
     suspend fun delete(category: CategoryEntity)
 }

@@ -308,6 +308,8 @@ fun NotezyApp(
                                         onSearchChange = viewModel::updateSearchQuery,
                                         onSelectCategory = viewModel::selectCategory,
                                         onCreateCategory = viewModel::createCategory,
+                                        onUpdateCategory = viewModel::updateCategory,
+                                        onDeleteCategory = viewModel::deleteCategory,
                                         onOpenNote = { noteId -> navController.navigate("editor/$noteId") },
                                         onToggleFavorite = viewModel::toggleFavorite,
                                         modifier = contentModifier

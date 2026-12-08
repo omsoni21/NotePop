@@ -182,6 +182,22 @@ class NotezyViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    fun updateCategory(category: CategoryEntity) {
+        if (category.name.isBlank()) return
+        viewModelScope.launch {
+            repository.updateCategory(category)
+        }
+    }
+
+    fun deleteCategory(category: CategoryEntity) {
+        viewModelScope.launch {
+            if (_selectedCategoryId.value == category.id) {
+                _selectedCategoryId.value = null
+            }
+            repository.deleteCategory(category)
+        }
+    }
+
     fun addTodo(title: String, categoryId: Long? = null) {
         viewModelScope.launch {
             repository.addTodo(title, categoryId)
