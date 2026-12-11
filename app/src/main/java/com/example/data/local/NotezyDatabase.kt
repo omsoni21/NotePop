@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [CategoryEntity::class, NoteEntity::class, TodoEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class NotezyDatabase : RoomDatabase() {
@@ -25,7 +25,9 @@ abstract class NotezyDatabase : RoomDatabase() {
                     context.applicationContext,
                     NotezyDatabase::class.java,
                     "notezy_local.db"
-                ).build().also { INSTANCE = it }
+                )
+                .fallbackToDestructiveMigration(true)
+                .build().also { INSTANCE = it }
             }
         }
     }

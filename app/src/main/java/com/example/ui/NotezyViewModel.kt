@@ -13,6 +13,7 @@ import com.example.data.model.NoteJsonCodec
 import com.example.data.repository.NotezyRepository
 import com.example.data.repository.PreferencesRepository
 import com.example.data.repository.UserPreferences
+import com.example.notification.TodoNotificationScheduler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -198,21 +199,57 @@ class NotezyViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun addTodo(title: String, categoryId: Long? = null) {
+    fun addTodo(title: String, categoryId: Long? = null, dueDate: Long? = null) {
         viewModelScope.launch {
-            repository.addTodo(title, categoryId)
+            val id = repository.addTodo(title, categoryId, dueDate)
+            if (id > 0L && dueDate != null && dueDate > System.currentTimeMillis()) {
+                TodoNotificationScheduler.scheduleNotification(
+                    context = getApplication(),
+                    todoId = id,
+                    title = title.trim(),
+                    dueDateMillis = dueDate
+                )
+            }
+        }
+    }
+
+    fun updateTodo(todo: TodoEntity) {
+        viewModelScope.launch {
+            repository.updateTodo(todo)
+            if (todo.isCompleted || todo.dueDate == null || todo.dueDate <= System.currentTimeMillis()) {
+                TodoNotificationScheduler.cancelNotification(getApplication(), todo.id)
+            } else {
+                TodoNotificationScheduler.scheduleNotification(
+                    context = getApplication(),
+                    todoId = todo.id,
+                    title = todo.title,
+                    dueDateMillis = todo.dueDate
+                )
+            }
         }
     }
 
     fun toggleTodo(todo: TodoEntity) {
         viewModelScope.launch {
+            val updated = todo.copy(isCompleted = !todo.isCompleted)
             repository.toggleTodo(todo)
+            if (updated.isCompleted || updated.dueDate == null || updated.dueDate <= System.currentTimeMillis()) {
+                TodoNotificationScheduler.cancelNotification(getApplication(), updated.id)
+            } else {
+                TodoNotificationScheduler.scheduleNotification(
+                    context = getApplication(),
+                    todoId = updated.id,
+                    title = updated.title,
+                    dueDateMillis = updated.dueDate
+                )
+            }
         }
     }
 
     fun deleteTodo(todoId: Long) {
         viewModelScope.launch {
             repository.deleteTodo(todoId)
+            TodoNotificationScheduler.cancelNotification(getApplication(), todoId)
         }
     }
 

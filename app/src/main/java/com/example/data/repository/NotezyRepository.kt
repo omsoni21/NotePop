@@ -140,10 +140,14 @@ class NotezyRepository(
         categoryDao.delete(category)
     }
 
-    suspend fun addTodo(title: String, categoryId: Long? = null) {
+    suspend fun addTodo(title: String, categoryId: Long? = null, dueDate: Long? = null): Long {
         val trimmed = title.trim()
-        if (trimmed.isEmpty()) return
-        todoDao.insert(TodoEntity(title = trimmed, categoryId = categoryId))
+        if (trimmed.isEmpty()) return 0L
+        return todoDao.insert(TodoEntity(title = trimmed, categoryId = categoryId, dueDate = dueDate))
+    }
+
+    suspend fun updateTodo(todo: TodoEntity) {
+        todoDao.update(todo)
     }
 
     suspend fun toggleTodo(todo: TodoEntity) {

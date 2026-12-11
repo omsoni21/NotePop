@@ -34,5 +34,6 @@ data class TodoEntity(
     val title: String,
     val isCompleted: Boolean = false,
     val categoryId: Long? = null,
+    val dueDate: Long? = null,
     val createdAt: Long = System.currentTimeMillis()
 )

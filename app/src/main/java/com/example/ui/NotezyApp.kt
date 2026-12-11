@@ -326,6 +326,7 @@ fun NotezyApp(
                                         uiState = uiState,
                                         onOpenMenu = { scope.launch { drawerState.open() } },
                                         onAddTodo = viewModel::addTodo,
+                                        onUpdateTodo = viewModel::updateTodo,
                                         onToggleTodo = viewModel::toggleTodo,
                                         onDeleteTodo = viewModel::deleteTodo,
                                         onClearCompleted = viewModel::clearCompletedTodos,
